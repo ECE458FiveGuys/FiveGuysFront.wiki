@@ -15,12 +15,20 @@ Surround your call with a try-catch. In the catch block, perform e.message to re
         try {
             InstrumentRequests.retrieve_instrument(token, pk)
         } catch (e) {
-            if (e instanceof RangeError) {
+            if (e instanceof UserError) {
                 let errorMessage = e.message
                 this.handleError(errorMessage)
             } else {
                 throw e;  // re-throw the error unchanged
             }
+        }
+
+Alternatively, you can use the handleCatchUserError method in controller/exceptions like so:
+
+        try {
+            InstrumentRequests.retrieve_instrument(token, pk)
+        } catch (e) {
+            handleCatchUserError(e, errorHandler)
         }
 
 ### Successful Calls:
