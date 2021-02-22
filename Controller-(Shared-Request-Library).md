@@ -15,8 +15,12 @@ Surround your call with a try-catch. In the catch block, perform e.message to re
         try {
             InstrumentRequests.retrieve_instrument(token, pk)
         } catch (e) {
-            let errorMessage = e.message
-            this.setState({currentErrors : errorMessage})
+            if (e instanceof RangeError) {
+                let errorMessage = e.message
+                this.handle_error(errorMessage)
+            } else {
+                throw e;  // re-throw the error unchanged
+            }
         }
 
 ### Successful Calls:
