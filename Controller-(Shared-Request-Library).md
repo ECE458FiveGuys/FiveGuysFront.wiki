@@ -17,7 +17,7 @@ Surround your call with a try-catch. In the catch block, perform e.message to re
         } catch (e) {
             if (e instanceof RangeError) {
                 let errorMessage = e.message
-                this.handle_error(errorMessage)
+                this.handleError(errorMessage)
             } else {
                 throw e;  // re-throw the error unchanged
             }
