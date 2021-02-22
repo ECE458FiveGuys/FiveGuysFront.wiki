@@ -13,15 +13,10 @@ Surround your call with a try-catch with a catch block for UserError and ServerE
 ### Example:
 
         try {
-            const token = await loginUser({
-                username: this.state.username,
-                password: this.state.password
-            });
-            this.setState({error: undefined})
-            this.props.setToken(token["auth_token"]);
+            InstrumentRequests.retrieve_instrument(token, pk)
         } catch (e) {
-            let newState = {error: e.message}
-            this.setState(newState)
+            let errorMessage = e.message
+            this.setState({currentErrors : errorMessage})
         }
 
 ### Successful Calls:
