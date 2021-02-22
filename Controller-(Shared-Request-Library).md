@@ -1,9 +1,9 @@
 A library of methods that simplify access to backend APIs by structuring the headers, data, and parameters of the build and parsing results 
 ## Access
-To reach the shared library, go to src/controller/requests. There are two files of interest here: instrument_requests.js and model_requests.js and instrument_request.js. In each case, statically call the method you're interested in by accessing the static class in the file. 
+To reach the shared library, go to src/controller/requests. There are two files of interest here: instrument_requests.js and model_requests.js and instrument_request.js. In each case, statically call the method you're interested in by accessing the static class in the file, headed by "await".
 
 ### Example:
-InstrumentRequests.get_instruments(params)
+await InstrumentRequests.get_instruments(params)
 ## Handling
 
 ### Errors:
