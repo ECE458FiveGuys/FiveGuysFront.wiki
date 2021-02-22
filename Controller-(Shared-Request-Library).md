@@ -23,12 +23,12 @@ Surround your call with a try-catch. In the catch block, perform e.message to re
             }
         }
 
-Alternatively, you can use the handleCatchUserError method in controller/exceptions like so:
+Alternatively, you can use the handleUserError method in controller/exceptions like so:
 
         try {
             InstrumentRequests.retrieve_instrument(token, pk)
         } catch (e) {
-            handleCatchUserError(e, errorHandler)
+            handleUserError(e, errorHandler)
         }
 
 ### Successful Calls:
