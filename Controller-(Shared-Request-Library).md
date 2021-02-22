@@ -8,7 +8,7 @@ await InstrumentRequests.get_instruments(params)
 
 ### Errors:
 
-Surround your call with a try-catch with a catch block for UserError and ServerError. For these catch blocks, perform e.message to retrieve the error message, then find some way to display this in the UI for your particular case.
+Surround your call with a try-catch. In the catch block, perform e.message to retrieve the error message, then find some way to display this in the UI for your particular case.
 
 ### Example:
 
