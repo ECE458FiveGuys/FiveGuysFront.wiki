@@ -10,6 +10,20 @@ await InstrumentRequests.get_instruments(params)
 
 Surround your call with a try-catch with a catch block for UserError and ServerError. For these catch blocks, perform e.message to retrieve the error message, then find some way to display this in the UI for your particular case.
 
+### Example:
+
+        try {
+            const token = await loginUser({
+                username: this.state.username,
+                password: this.state.password
+            });
+            this.setState({error: undefined})
+            this.props.setToken(token["auth_token"]);
+        } catch (e) {
+            let newState = {error: e.message}
+            this.setState(newState)
+        }
+
 ### Successful Calls:
 
 Returns of each call will be JSON objects equivalent to the ones documented in Januario's API. In the instances of APIs which return a JSON object with a "results" field (namely requests to get multiple instruments or models), the returned object will be the contents of the "results" field. 
